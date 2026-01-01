@@ -35,7 +35,7 @@ OPTIONS.map(({ command, description, map }) => {
       const commitMessage = `${map}${isBreakingChange ? "!" : ""}: ${answers.commitMessage}`;
 
       execSync(`git commit -am "${commitMessage}"`);
-      console.log(chalk.green(`Prepared commit: "${commitMessage}"`));
+      console.log(chalk.green(`Applied commit: "${commitMessage}"`));
     });
 });
 
