@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 import { program } from "@naerth/commander-autocomplete";
-import inquirer, { Question } from "inquirer";
+import inquirer from "inquirer";
 import chalk from "chalk";
 import { OPTIONS } from "./config/options";
-import { exec, ExecException, execSync } from "node:child_process";
+import { execSync } from "node:child_process";
 
 OPTIONS.map(({ command, description, map }) => {
   program
     .command(command)
     .option(
       "-b, --breaking-change",
-      "Use this flag if your change contains breaking change"
+      "Use this flag if your change contains breaking change",
     )
     .option(
       "--ds, --disable-stage",
-      "Use this flag to stage all files before commit"
+      "Use this flag to stage all files before commit",
     )
     .description(description)
     .action(async (options) => {
